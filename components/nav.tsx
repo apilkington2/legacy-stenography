@@ -23,7 +23,7 @@ export function Nav() {
           Legacy Stenography
         </a>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
           {LINKS.map((link) => (
             <a
               key={link.href}
@@ -43,16 +43,18 @@ export function Nav() {
 
         <button
           type="button"
-          className="inline-flex items-center justify-center rounded-md p-2 text-foreground md:hidden"
+          className="inline-flex items-center justify-center rounded-md p-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
           onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-nav"
         >
-          {open ? <X size={22} /> : <Menu size={22} />}
+          {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
         </button>
       </div>
 
       {open && (
-        <nav className="border-t border-border/70 bg-background md:hidden">
+        <nav id="mobile-nav" aria-label="Primary" className="border-t border-border/70 bg-background md:hidden">
           <div className="container flex flex-col gap-4 py-4">
             {LINKS.map((link) => (
               <a

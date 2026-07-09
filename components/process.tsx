@@ -78,7 +78,10 @@ export function Process() {
           <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
             {TOPICS.map((topic) => (
               <li key={topic} className="flex items-start gap-2 text-foreground/90">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                <span
+                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                  aria-hidden="true"
+                />
                 <span>{topic}</span>
               </li>
             ))}

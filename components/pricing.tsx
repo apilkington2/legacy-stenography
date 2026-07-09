@@ -68,7 +68,7 @@ export function Pricing() {
             These packages are a starting point — every book is tailor-made,
             and pricing can be adjusted based on session count, copies, and
             add-ons.{" "}
-            <span className="italic text-muted-foreground/80">
+            <span className="italic text-muted-foreground">
               (Placeholder pricing — to be finalized.)
             </span>
           </p>
@@ -101,7 +101,10 @@ export function Pricing() {
                 <ul className="space-y-3">
                   {pkg.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-2 text-sm">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                        aria-hidden="true"
+                      />
                       <span>{feature}</span>
                     </li>
                   ))}
